@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bakkssi 작업 모음</title>
-<meta name="description" content="직접 만든 웹페이지를 한곳에 모아 둔 갤러리">
-<meta property="og:title" content="bakkssi 작업 모음">
-<meta property="og:description" content="직접 만든 웹페이지를 한곳에 모아 둔 갤러리">
-<meta property="og:image" content="thumbs/sul-home.png">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
+<title>박혜원 포트폴리오</title>
+<meta name="description" content="기획부터 디자인, 퍼블리싱까지 직접 만드는 웹 디자이너 박혜원의 포트폴리오">
+<meta property="og:title" content="박혜원 포트폴리오">
+<meta property="og:description" content="기획부터 디자인, 퍼블리싱까지 직접 만드는 웹 디자이너 박혜원의 포트폴리오">
+<meta property="og:image" content="https://bakkssi.github.io/thumbs/EPIK_playlist_LP.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2337352f'/><text x='32' y='43' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='white'>HW</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
@@ -21,6 +21,9 @@
     --card-border: rgba(55, 53, 47, 0.12);
     --hover: rgba(55, 53, 47, 0.04);
     --chip: rgba(227, 226, 224, 0.6);
+    --accent: #2383e2;
+    --mark-bg: #37352f;
+    --mark-fg: #ffffff;
     --shadow: rgba(15, 15, 15, 0.04) 0 0 0 1px, rgba(15, 15, 15, 0.03) 0 3px 6px, rgba(15, 15, 15, 0.06) 0 9px 24px;
     --cover: linear-gradient(120deg, #f7ecdc 0%, #efe3f2 50%, #dfeaf5 100%);
   }
@@ -28,13 +31,16 @@
     :root:not([data-theme="light"]) {
       --bg: #191919;
       --text: rgba(255, 255, 255, 0.86);
-      --muted: rgba(255, 255, 255, 0.5);
-      --faint: rgba(255, 255, 255, 0.38);
+      --muted: rgba(255, 255, 255, 0.55);
+      --faint: rgba(255, 255, 255, 0.4);
       --line: rgba(255, 255, 255, 0.09);
       --card: #202020;
       --card-border: rgba(255, 255, 255, 0.08);
       --hover: rgba(255, 255, 255, 0.05);
       --chip: rgba(255, 255, 255, 0.08);
+      --accent: #529cca;
+      --mark-bg: #f1f1ef;
+      --mark-fg: #191919;
       --shadow: rgba(0, 0, 0, 0.2) 0 0 0 1px, rgba(0, 0, 0, 0.3) 0 4px 12px;
       --cover: linear-gradient(120deg, #3a3024 0%, #33293a 50%, #24303c 100%);
     }
@@ -42,13 +48,16 @@
   :root[data-theme="dark"] {
     --bg: #191919;
     --text: rgba(255, 255, 255, 0.86);
-    --muted: rgba(255, 255, 255, 0.5);
-    --faint: rgba(255, 255, 255, 0.38);
+    --muted: rgba(255, 255, 255, 0.55);
+    --faint: rgba(255, 255, 255, 0.4);
     --line: rgba(255, 255, 255, 0.09);
     --card: #202020;
     --card-border: rgba(255, 255, 255, 0.08);
     --hover: rgba(255, 255, 255, 0.05);
     --chip: rgba(255, 255, 255, 0.08);
+    --accent: #529cca;
+    --mark-bg: #f1f1ef;
+    --mark-fg: #191919;
     --shadow: rgba(0, 0, 0, 0.2) 0 0 0 1px, rgba(0, 0, 0, 0.3) 0 4px 12px;
     --cover: linear-gradient(120deg, #3a3024 0%, #33293a 50%, #24303c 100%);
   }
@@ -63,67 +72,101 @@
     font-size: 16px;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
   }
   a { color: inherit; text-decoration: none; }
 
-  /* 커버 */
-  .cover { height: 200px; background: var(--cover); }
-
+  .cover { height: 180px; background: var(--cover); }
   .page { max-width: 1040px; margin: 0 auto; padding: 0 48px 96px; }
 
-  /* 헤더 */
-  .icon { font-size: 72px; line-height: 1; margin-top: -40px; user-select: none; }
-  h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; margin: 16px 0 4px; line-height: 1.2; }
-  .lead { color: var(--muted); margin: 0 0 20px; }
+  /* 타이포 마크 */
+  .mark {
+    width: 84px; height: 84px; margin-top: -42px;
+    border-radius: 18px;
+    background: var(--mark-bg); color: var(--mark-fg);
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 32px; letter-spacing: -0.04em;
+    box-shadow: 0 0 0 4px var(--bg);
+    user-select: none;
+  }
+  .role-line { margin: 20px 0 2px; font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+  h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px; line-height: 1.25; }
+  .lead { color: var(--muted); margin: 0 0 24px; max-width: 620px; }
 
-  .props { display: grid; grid-template-columns: 120px 1fr; gap: 6px 8px; font-size: 14px; margin-bottom: 28px; }
-  .props dt { color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .props { display: grid; grid-template-columns: 96px 1fr; gap: 6px 8px; font-size: 14px; margin: 0 0 36px; }
+  .props dt { color: var(--muted); }
   .props dd { margin: 0; }
   .props a { border-bottom: 1px solid var(--line); }
   .props a:hover { border-color: var(--muted); }
 
-  /* 뷰 툴바 */
-  .toolbar { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
-  .tab { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; padding: 6px 2px 8px; border-bottom: 2px solid var(--text); margin-bottom: -1px; }
-  .tab svg { width: 14px; height: 14px; }
+  /* 섹션 머리 */
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 8px; margin: 40px 0 16px; }
+  .section-head h2 { font-size: 20px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .section-head .sub { font-size: 13px; color: var(--faint); margin-left: 8px; font-weight: 400; }
   .theme-btn { background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; padding: 4px 8px; border-radius: 4px; cursor: pointer; }
   .theme-btn:hover { background: var(--hover); color: var(--text); }
 
-  /* 연도 그룹 */
-  .group { margin-top: 20px; }
-  .group-head { display: flex; align-items: center; gap: 8px; font-size: 14px; padding: 6px 0 12px; }
-  .chip { background: var(--chip); border-radius: 3px; padding: 0 6px; font-weight: 500; }
-  .count { color: var(--faint); }
-
-  /* 갤러리 */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  /* 공통 카드 */
   .card {
     display: flex; flex-direction: column;
     background: var(--card);
     border-radius: 6px;
     box-shadow: var(--shadow);
     overflow: hidden;
-    transition: background .15s ease, transform .15s ease;
+    transition: background .15s ease;
   }
   .card:hover { background: var(--hover); }
   .card:hover .thumb img { transform: scale(1.02); }
-  .card:focus-visible { outline: 2px solid #2383e2; outline-offset: 2px; }
-  .thumb { aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--card-border); background: var(--chip); }
+  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .thumb { aspect-ratio: 16 / 10; overflow: hidden; background: var(--chip); }
   .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .3s ease; }
-  .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-  .title { font-size: 14px; font-weight: 600; line-height: 1.4; }
-  .desc { font-size: 13px; color: var(--muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .link { margin-top: auto; padding-top: 6px; font-size: 12px; color: var(--faint); display: flex; align-items: center; gap: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .title { font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .year { font-size: 12px; color: var(--faint); flex: none; }
+  .desc { font-size: 13px; color: var(--muted); line-height: 1.55; margin: 0; }
+  .meta { display: grid; grid-template-columns: 34px 1fr; gap: 4px 6px; font-size: 12px; margin: 4px 0 0; align-items: start; }
+  .meta dt { color: var(--faint); padding-top: 2px; }
+  .meta dd { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .tag { background: var(--chip); border-radius: 3px; padding: 1px 6px; line-height: 1.6; }
+  .link { margin-top: auto; padding-top: 8px; font-size: 12px; color: var(--faint); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
-  footer { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
+  /* 대표작 */
+  .featured { display: grid; grid-template-columns: 1.45fr 1fr; }
+  .featured .thumb { aspect-ratio: auto; min-height: 100%; border-right: 1px solid var(--card-border); }
+  .featured .body { padding: 24px 24px 22px; gap: 10px; }
+  .featured .badge { align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--accent); }
+  .featured .title { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+  .featured .desc { font-size: 14px; }
+  .featured .meta { font-size: 13px; grid-template-columns: 40px 1fr; margin-top: 8px; }
+  .featured .cta { margin-top: auto; padding-top: 12px; font-size: 14px; font-weight: 600; }
 
+  /* 그리드 */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .grid .thumb { border-bottom: 1px solid var(--card-border); }
+
+  /* 연락처 */
+  .contact { margin-top: 56px; padding: 28px; border-radius: 6px; background: var(--hover); box-shadow: inset 0 0 0 1px var(--line); }
+  .contact h2 { font-size: 18px; margin: 0 0 6px; }
+  .contact p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .contact a.mail { display: inline-block; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 4px; background: var(--mark-bg); color: var(--mark-fg); }
+  .contact a.mail:hover { opacity: .88; }
+
+  footer { margin-top: 40px; font-size: 13px; color: var(--faint); }
+
+  @media (max-width: 760px) {
+    .featured { grid-template-columns: 1fr; }
+    .featured .thumb { aspect-ratio: 16 / 10; min-height: 0; border-right: 0; border-bottom: 1px solid var(--card-border); }
+    .featured .body { padding: 16px 16px 18px; }
+  }
   @media (max-width: 640px) {
-    .cover { height: 120px; }
+    .cover { height: 110px; }
     .page { padding: 0 16px 64px; }
-    .icon { font-size: 56px; margin-top: -30px; }
-    h1 { font-size: 30px; }
-    .props { grid-template-columns: 88px 1fr; }
+    .mark { width: 68px; height: 68px; margin-top: -34px; font-size: 26px; border-radius: 15px; }
+    h1 { font-size: 28px; }
+    .props { grid-template-columns: 72px 1fr; }
     .grid { grid-template-columns: 1fr; }
+    .contact { padding: 20px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .card, .thumb img { transition: none; }
@@ -134,67 +177,81 @@
   <div class="cover" aria-hidden="true"></div>
 
   <main class="page">
-    <div class="icon" aria-hidden="true">🗂️</div>
-    <h1>작업 모음</h1>
-    <p class="lead">직접 만들어 올린 웹페이지들을 한곳에 모았어요. 카드를 누르면 해당 페이지가 열려요.</p>
+    <div class="mark" aria-hidden="true">HW</div>
+    <p class="role-line">WEB DESIGNER</p>
+    <h1>박혜원</h1>
+    <p class="lead">기획부터 디자인, 퍼블리싱까지 직접 만드는 웹 디자이너입니다. 주제를 정하면 정보 구조를 짜고, 화면을 그리고, 실제로 동작하는 페이지로 완성해요.</p>
 
     <dl class="props">
-      <dt>👤 만든 사람</dt><dd>bakkssi</dd>
-      <dt>🔗 GitHub</dt><dd><a href="https://github.com/bakkssi" target="_blank" rel="noopener">github.com/bakkssi</a></dd>
-      <dt>📄 작업 수</dt><dd id="total"></dd>
+      <dt>이메일</dt><dd><a href="mailto:sunone817@naver.com">sunone817@naver.com</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/bakkssi" target="_blank" rel="noopener">github.com/bakkssi</a></dd>
     </dl>
 
-    <div class="toolbar">
-      <span class="tab">
-        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
-        갤러리
-      </span>
+    <div class="section-head">
+      <h2>대표작</h2>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기">◐ 테마</button>
     </div>
+    <div id="featured"></div>
 
-    <div id="gallery"></div>
+    <div class="section-head">
+      <h2>작업<span class="sub">개인 작업</span></h2>
+    </div>
+    <div class="grid" id="grid"></div>
 
-    <footer>GitHub Pages로 호스팅됩니다.</footer>
+    <section class="contact" aria-labelledby="contactTitle">
+      <h2 id="contactTitle">연락하기</h2>
+      <p>작업이나 채용 관련 문의는 메일로 편하게 연락 주세요.</p>
+      <a class="mail" href="mailto:sunone817@naver.com">sunone817@naver.com</a>
+    </section>
+
+    <footer>© 2026 박혜원</footer>
   </main>
 
 <script>
   /*
-   * 새 페이지를 추가하려면 아래 배열에 한 줄을 넣고,
-   * thumbs 폴더에 같은 이름의 스크린샷을 넣으면 돼요.
+   * 작업 추가: 아래 목록에 한 줄을 넣고 thumbs 폴더에 1280×800 스크린샷을 넣으세요.
+   * featured: true 인 작업이 '대표작'으로 맨 위에 크게 나옵니다.
    */
   const projects = [
-    { year: 2026, title: "Design Archive", desc: "작업할 때 자주 여는 디자인 레퍼런스 사이트를 폴더와 카테고리로 모아 둔 아카이브", url: "https://bakkssi.github.io/design-archive/", thumb: "thumbs/design-archive.png" },
-    { year: 2026, title: "EPIK LP 플레이리스트", desc: "기분, 날씨, 시간대를 고르면 에픽하이 곡을 골라 주는 LP 턴테이블 페이지", url: "https://bakkssi.github.io/EPIK_playlist_LP/", thumb: "thumbs/EPIK_playlist_LP.png" },
-    { year: 2026, title: "인포그래픽으로 말아주는 술", desc: "술 분류, 위스키 입문 편, 애주가 편으로 들어가는 표지 페이지", url: "https://bakkssi.github.io/sul-home/", thumb: "thumbs/sul-home.png" },
-    { year: 2026, title: "편씨 디자인 룸", desc: "프리랜서 디자이너의 마감 캘린더와 작업 신청서, 작업물을 모은 페이지", url: "https://bakkssi.github.io/pyeonssi/", thumb: "thumbs/pyeonssi.png" },
+    { featured: true, year: 2026, title: "EPIK LP 플레이리스트", desc: "기분, 날씨, 시간대를 고르면 어울리는 에픽하이 곡을 골라 주는 LP 턴테이블 페이지. 같은 기능을 Basic과 Frutiger Aero 두 가지 스타일로 디자인했어요.", role: ["기획", "디자인", "퍼블리싱"], tools: ["HTML", "CSS", "JavaScript"], url: "https://bakkssi.github.io/EPIK_playlist_LP/", thumb: "thumbs/EPIK_playlist_LP.png" },
+    { year: 2026, title: "Design Archive", desc: "작업할 때 자주 여는 디자인 레퍼런스 사이트를 폴더와 카테고리로 모아 둔 아카이브", role: ["기획", "UI 디자인"], tools: ["HTML", "CSS", "JavaScript"], url: "https://bakkssi.github.io/design-archive/", thumb: "thumbs/design-archive.png" },
+    { year: 2026, title: "인포그래픽으로 말아주는 술", desc: "술 분류, 위스키 입문 편, 애주가 편 세 가지 인포그래픽으로 이어지는 시리즈", role: ["기획", "일러스트", "인포그래픽 디자인"], tools: ["HTML", "CSS", "SVG"], url: "https://bakkssi.github.io/sul-home/", thumb: "thumbs/sul-home.png" },
+    { year: 2026, title: "편씨 디자인 룸", desc: "프리랜서 디자이너의 마감 캘린더와 작업 신청서, 작업물을 모은 페이지", role: ["브랜딩", "UI 디자인"], tools: ["HTML", "CSS"], url: "https://bakkssi.github.io/pyeonssi/", thumb: "thumbs/pyeonssi.png" },
   ];
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const host = (u) => { try { const x = new URL(u); return x.host + x.pathname.replace(/\/$/, ""); } catch { return u; } };
+  const tags = (arr) => arr.map((t) => `<span class="tag">${esc(t)}</span>`).join("");
+  const meta = (p) => `
+    <dl class="meta">
+      <dt>역할</dt><dd>${tags(p.role)}</dd>
+      <dt>도구</dt><dd>${tags(p.tools)}</dd>
+    </dl>`;
 
-  document.getElementById("total").textContent = projects.length + "개";
+  document.getElementById("featured").innerHTML = projects.filter((p) => p.featured).map((p) => `
+    <a class="card featured" href="${esc(p.url)}" target="_blank" rel="noopener">
+      <div class="thumb"><img src="${esc(p.thumb)}" alt="${esc(p.title)} 화면" width="1280" height="800"></div>
+      <div class="body">
+        <span class="badge">대표작 · ${p.year}</span>
+        <div class="title">${esc(p.title)}</div>
+        <p class="desc">${esc(p.desc)}</p>
+        ${meta(p)}
+        <span class="cta">사이트 보기 ↗</span>
+      </div>
+    </a>`).join("");
 
-  const years = [...new Set(projects.map((p) => p.year))].sort((a, b) => b - a);
-  document.getElementById("gallery").innerHTML = years.map((y) => {
-    const items = projects.filter((p) => p.year === y);
-    return `
-      <section class="group" aria-label="${y}년">
-        <div class="group-head"><span class="chip">${y}</span><span class="count">${items.length}</span></div>
-        <div class="grid">
-          ${items.map((p) => `
-            <a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">
-              <div class="thumb"><img src="${esc(p.thumb)}" alt="${esc(p.title)} 화면" loading="lazy" width="1280" height="800"></div>
-              <div class="body">
-                <div class="title">${esc(p.title)}</div>
-                <div class="desc">${esc(p.desc)}</div>
-                <div class="link">↗ ${esc(host(p.url))}</div>
-              </div>
-            </a>`).join("")}
-        </div>
-      </section>`;
-  }).join("");
+  document.getElementById("grid").innerHTML = projects.filter((p) => !p.featured).map((p) => `
+    <a class="card" href="${esc(p.url)}" target="_blank" rel="noopener">
+      <div class="thumb"><img src="${esc(p.thumb)}" alt="${esc(p.title)} 화면" loading="lazy" width="1280" height="800"></div>
+      <div class="body">
+        <div class="title-row"><span class="title">${esc(p.title)}</span><span class="year">${p.year}</span></div>
+        <p class="desc">${esc(p.desc)}</p>
+        ${meta(p)}
+        <span class="link">↗ ${esc(host(p.url))}</span>
+      </div>
+    </a>`).join("");
 
-  // 테마 전환 (시스템 → 라이트 → 다크)
+  // 테마 전환
   const root = document.documentElement;
   const KEY = "theme";
   try { const saved = localStorage.getItem(KEY); if (saved) root.dataset.theme = saved; } catch {}
